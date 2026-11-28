@@ -1,0 +1,170 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AGRIMIND Smart Farm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, Arial;
+  background:linear-gradient(135deg,#141e30,#243b55);
+  color:white;
+}
+
+.header{
+  text-align:center;
+  padding:20px;
+  font-size:28px;
+  font-weight:bold;
+}
+
+.health{
+  width:160px;
+  height:160px;
+  margin:10px auto;
+  border-radius:50%;
+  border:12px solid #e74c3c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  padding:10px;
+}
+
+.left{ flex:3; padding:10px; }
+.right{ flex:1; padding:10px; }
+
+.row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  padding:15px;
+  border-radius:15px;
+  min-width:160px;
+  flex:1;
+  text-align:center;
+}
+
+.label{ font-size:14px; opacity:0.8; }
+.value{ font-size:22px; font-weight:bold; }
+
+.panel{
+  background:rgba(0,0,0,0.35);
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+.alert{
+  background:#e74c3c;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:bold;
+}
+
+.footer{
+  text-align:center;
+  font-size:13px;
+  opacity:0.7;
+  margin:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🌱 AGRIMIND SMART FARM</div>
+
+<div class="alert">
+🚨 CRITICAL CONDITION — Immediate Action Required
+</div>
+
+<div class="health">CRITICAL</div>
+
+<div class="container">
+
+<div class="left">
+  <div class="row">
+
+    <div class="card">
+      <div class="label">🌡 Temperature</div>
+      <div class="value"><span id="temp"></span> °C</div>
+    </div>
+
+    <div class="card">
+      <div class="label">🌬 Pressure</div>
+      <div class="value"><span id="pressure"></span> hPa</div>
+    </div>
+
+    <div class="card">
+      <div class="label">💧 Soil Moisture</div>
+      <div class="value"><span id="soil"></span> %</div>
+    </div>
+
+    <div class="card">
+      <div class="label">🧪 pH Level</div>
+      <div class="value"><span id="ph"></span></div>
+    </div>
+
+    <div class="card">
+      <div class="label">🌱 Root Health</div>
+      <div class="value">STRESSED</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="right">
+  <div class="panel">
+    <h3>🌾 Recommendation</h3>
+    <p id="reco"></p>
+  </div>
+
+  <div class="panel">
+    <h3>🤖 Robot Monitoring</h3>
+    <p>🚗 State: <b>STOPPED</b></p>
+    <p>🔧 Components: <b>CHECK REQUIRED</b></p>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">Autonomous Soil Monitoring Rover</div>
+
+<script>
+function updateDashboard(){
+
+  // ---- CRITICAL FIELD VALUES ----
+  let temp = (Math.random()*6 + 36).toFixed(1);     // >35°C
+  let soil = Math.floor(Math.random()*20 + 30);    // <60%
+  let ph = (Math.random()*1 + 4.2).toFixed(2);     // <5.5
+  let pressure = Math.floor(Math.random()*8 + 995);// Low pressure
+
+  document.getElementById("temp").innerText = temp;
+  document.getElementById("soil").innerText = soil;
+  document.getElementById("ph").innerText = ph;
+  document.getElementById("pressure").innerText = pressure;
+
+  document.getElementById("reco").innerText =
+    "Critical soil stress detected. Immediate irrigation, pH correction, and field inspection required.";
+}
+
+updateDashboard();
+setInterval(updateDashboard, 20000);
+</script>
+
+</body>
+</html>
