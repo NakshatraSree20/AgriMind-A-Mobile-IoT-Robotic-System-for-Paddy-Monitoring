@@ -16,8 +16,8 @@
 #include <TinyGPS++.h>
 
 
-const char* ssid = "Agrimind rover";
-const char* password = "12345678";
+const char* ssid = "AgriMind-Demo";
+
 WebServer server(80);
 
 
@@ -164,7 +164,7 @@ void setup() {
   gpsSerial.begin(9600, SERIAL_8N1, 16, 17);
 
   
-  WiFi.softAP(ssid, password);
+  // Open access point for local, controlled demonstrations only.\n  WiFi.softAP(ssid);
 
   server.on("/", handleRoot);
   server.begin();
