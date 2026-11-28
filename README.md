@@ -1,5 +1,7 @@
 # AgriMind: Mobile IoT Robotic System for Paddy Monitoring
 
+![ESP32](https://img.shields.io/badge/ESP32-Embedded%20controller-E7352C?style=flat-square) ![Arduino C++](https://img.shields.io/badge/Arduino-C%2B%2B-00979D?style=flat-square) ![TinyGPS++](https://img.shields.io/badge/TinyGPS%2B%2B-GPS%20parsing-2E7D32?style=flat-square) ![Embedded interfaces](https://img.shields.io/badge/UART2%20%7C%20GPIO%20%7C%20PWM%20%7C%20ADC-ESP32%20interfaces-315A9B?style=flat-square) ![Web dashboard](https://img.shields.io/badge/HTML%20%7C%20CSS%20%7C%20JavaScript-Dashboard-F0C420?style=flat-square)
+
 AgriMind is a mobile field-monitoring prototype developed for paddy cultivation. It brings together an ESP32-controlled rover, GPS location parsing, analog soil-sensor inputs, motor and actuator control, a browser dashboard, and supporting hardware documentation.
 
 
@@ -9,9 +11,10 @@ The AgriMind concept uses a mobile platform to collect field information from mu
 
 The prototype firmware in this repository demonstrates the rover’s timed movement and actuator sequence, soil-moisture and pH input acquisition, GPS parsing, and serial reporting. The project presentation and report describe the wider system design, including sensor fusion, root-zone bio-impedance sensing, cloud monitoring, and stage-based irrigation and drainage support.
 
-## Technical highlights
+## Technology Stack
 
-**ESP32 · Arduino C++ · TinyGPS++ · UART2 · GPIO · LEDC/PWM · ADC · Wire/I²C · HTML · CSS · JavaScript**
+**Embedded firmware:** ESP32, Arduino C++, TinyGPS++, UART2, GPIO, LEDC/PWM, ADC, and Wire/I²C.  
+**Dashboard:** HTML, CSS, and JavaScript.
 
 The firmware uses TinyGPS++ to parse GPS serial data, GPIO and PWM outputs for rover and actuator control, and ADC inputs for soil-moisture and pH sensors. The dashboard is built with HTML, CSS, and JavaScript. The serial-output image shows Arduino IDE 2.3.8 with the ESP32 Dev Module selected. The sketch initializes I²C on SDA 21 and SCL 22.
 
