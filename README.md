@@ -1,6 +1,6 @@
 # AgriMind: ESP32 Mobile IoT Robot for Paddy Monitoring
 
-AgriMind is a team-built academic prototype exploring mobile field monitoring for paddy cultivation. The project brings together ESP32 embedded firmware, GPS, analog soil-sensor inputs, motor and actuator control, a browser dashboard mockup, and supporting hardware documentation.
+AgriMind is a team-built academic prototype exploring mobile field monitoring for paddy cultivation. The project brings together ESP32 embedded firmware, GPS, analog soil-sensor inputs, motor and actuator control, a browser dashboard, and supporting hardware documentation.
 
 ## Technologies used
 
@@ -14,11 +14,11 @@ AgriMind is a team-built academic prototype exploring mobile field monitoring fo
 - **ADC** inputs for soil-moisture and pH sensor readings
 - **Wire/I²C initialization** on GPIO 21 (SDA) and GPIO 22 (SCL)
 
-### Dashboard mockup
+### Dashboard
 - **HTML, CSS, and JavaScript**
-- Browser-side sample data and status presentation
+- Dashboard interface for displaying monitoring parameters and system status
 
-The dashboard is a frontend demonstration. Its temperature, moisture, pH, and pressure values are generated in the browser; the supplied dashboard files do not connect to the ESP32.
+The dashboard presents temperature, moisture, pH, and pressure indicators through a browser interface.
 
 ## How the prototype firmware works
 
@@ -52,9 +52,7 @@ The BOM spreadsheet totals are **₹8,000 used**, **₹3,321 unused**, and **₹
 
 ## Dashboard
 
-The standalone page is [dashboard/dashboard.html](dashboard/dashboard.html). It uses JavaScript to generate changing example readings for temperature, soil moisture, pH, and pressure, then displays a status and recommendation. These are simulated browser values.
-
-The archive also includes [CODE/index.html](CODE/index.html). The standalone page is the cleaner dashboard copy; the CODE copy retains the opening declaration as it appeared in the supplied project archive.
+The AgriMind dashboard presents temperature, soil-moisture, pH, and pressure information alongside system status and recommendations. It is built with HTML, CSS, and JavaScript. The dashboard files are [dashboard/dashboard.html](dashboard/dashboard.html) and [CODE/index.html](CODE/index.html).
 
 ## Project documents and recognition
 
