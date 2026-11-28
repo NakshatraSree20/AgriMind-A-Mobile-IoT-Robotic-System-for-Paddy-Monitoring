@@ -1,5 +1,7 @@
 # AgriMind: Mobile IoT Robotic System for Paddy Monitoring
 
+> **ESP32 · Arduino C++ · TinyGPS++ · UART · GPIO · ADC · PWM/LEDC · I²C · GPS · Sensor Interfacing · Motor Control · Linear Actuator · HTML · CSS · JavaScript · Wi-Fi**
+
 ![ESP32](https://img.shields.io/badge/ESP32-Embedded%20controller-E7352C?style=flat-square) ![Arduino C++](https://img.shields.io/badge/Arduino-C%2B%2B-00979D?style=flat-square) ![TinyGPS++](https://img.shields.io/badge/TinyGPS%2B%2B-GPS%20parsing-2E7D32?style=flat-square) ![Embedded interfaces](https://img.shields.io/badge/UART2%20%7C%20GPIO%20%7C%20PWM%20%7C%20ADC-ESP32%20interfaces-315A9B?style=flat-square) ![Web dashboard](https://img.shields.io/badge/HTML%20%7C%20CSS%20%7C%20JavaScript-Dashboard-F0C420?style=flat-square)
 
 AgriMind is a mobile field-monitoring prototype developed for paddy cultivation. It brings together an ESP32-controlled rover, GPS location parsing, analog soil-sensor inputs, motor and actuator control, a browser dashboard, and supporting hardware documentation.
