@@ -1,316 +1,73 @@
-# 🌱 AgriMind – Autonomous IoT Robotic System for Smart Paddy Field Monitoring
+# AgriMind: Mobile IoT Robotic System for Paddy Monitoring
 
-> An ESP32-based autonomous robotic platform for real-time paddy field monitoring using embedded systems, IoT, robotics, and environmental sensing.
+An ESP32-based prototype combining a mobile platform, soil sensing, a probe mechanism, GPS, and a local Wi-Fi monitoring dashboard. The project brings together embedded firmware, electronics, and software for a paddy-field monitoring use case.
 
-![Platform](https://img.shields.io/badge/Platform-ESP32-blue)
-![Language](https://img.shields.io/badge/Language-Embedded%20C-orange)
-![IoT](https://img.shields.io/badge/IoT-WiFi-success)
-![Status](https://img.shields.io/badge/Status-Prototype-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-green)
+> **Project status:** Academic prototype. This repository documents the prototype and its source artifacts. Behaviors described under “Firmware currently in this repository” are based on the checked-in Arduino sketch; broader system and project claims are attributed to the project report/resume.
 
----
+## What the prototype demonstrates
 
-# 📖 Project Overview
+- ESP32-based embedded control and analog sensor acquisition.
+- Soil moisture and pH readings in the current Arduino sketch.
+- GPS parsing over UART using TinyGPS++.
+- Motor output and soil-probe actuator control sequence.
+- A local HTTP dashboard hosted by the ESP32 access point, with moisture classification and recommendations.
+- Hardware schematic, prototype photographs, reports, presentation, research paper, and demonstration videos.
 
-AgriMind is an embedded IoT project that demonstrates an autonomous robotic platform for smart agriculture.
+## Evidence and project files
 
-The rover moves through agricultural fields, inserts soil sensors using a linear actuator mechanism, collects environmental data, processes it using an ESP32 microcontroller, and displays real-time field health through a Wi-Fi-based monitoring dashboard.
+| Evidence | Link |
+|---|---|
+| Firmware sketch | [firmware/AgriMind_Source_Code.ino](firmware/AgriMind_Source_Code.ino) |
+| Firmware notes | [firmware/README.md](firmware/README.md) |
+| System schematic | [hardware/AgriMind_System_Schematics.png](hardware/AgriMind_System_Schematics.png) |
+| Prototype and dashboard images | [images/](images/) |
+| Project report | [resources/AgriMind_Report.pdf](resources/AgriMind_Report.pdf) |
+| Research paper | [resources/AgriMind_Research_Paper.pdf](resources/AgriMind_Research_Paper.pdf) |
+| Presentation | [resources/AgriMind_PPT.pptx](resources/AgriMind_PPT.pptx) |
+| Prototype demonstrations | [videos/](videos/) |
 
-The project combines embedded firmware development, sensor interfacing, robotics, IoT communication, and hardware prototyping into a functional proof-of-concept for precision farming applications.
+## Firmware currently in this repository
 
----
+The Arduino sketch targets an ESP32 DevKit V1 and uses WiFi, WebServer, and TinyGPS++. It reads analog inputs for pH and soil moisture, parses GPS data over UART1, drives motor/probe output pins in a timed demo sequence, and serves a browser dashboard over Wi-Fi.
 
-# 🎯 Objectives
+The sketch currently exposes only pH, moisture, GPS, moisture-based status, and a text recommendation in the dashboard. Temperature, humidity, and pressure appear in the broader project description/resume, but are not read by this sketch. Check wiring and calibration values for your own hardware before reuse.
 
-- Develop an autonomous agricultural monitoring rover
-- Automate soil data collection
-- Reduce manual soil testing effort
-- Monitor field health in real time
-- Demonstrate embedded IoT integration for smart farming
+### Important network note
 
----
+The sketch starts a **password-free local access point for demonstration**. It is intended for a controlled prototype demonstration, not deployment on a shared or production network. Do not add real Wi-Fi credentials or private keys to source control.
 
-# ✨ Features
+## Hardware named in project materials
 
-✅ ESP32-based embedded control
+The project materials describe an ESP32 DevKit, capacitive soil-moisture sensor, analog pH sensor, GPS module, motor driver, DC geared motors, linear actuator, OLED, and battery pack. Refer to the schematic and report for the intended system. Validate pin mapping and component compatibility against the physical build before reproducing it.
 
-✅ Autonomous mobile robotic platform
+## Repository layout
 
-✅ Automated soil probe mechanism
+- docs/ — research paper and schematic copy
+- firmware/ — ESP32 Arduino sketch and notes
+- hardware/ — system schematic and hardware notes
+- images/ — prototype and dashboard evidence
+- resources/ — report, paper, and presentation
+- software/ — duplicate sketch and software notes
+- videos/ — prototype demonstration videos
 
-✅ Soil Moisture Monitoring
+Some artifacts are duplicated across folders (the schematic is in both docs/ and hardware/; the firmware sketch in both firmware/ and software/). They are retained for now to avoid removing existing project history. Consolidation should happen only after the canonical copy is confirmed.
 
-✅ Soil pH Measurement
+## Recognition
 
-✅ Temperature Monitoring
+The resume identifies this project with the published Indian patent application **IN202641024913A1**, titled *Root-Zone Bio-Sensor and Mobile Field Monitoring System for Paddy Cultivation*, and with technical presentations at ITDECC-2025. The application publication number is reported as provided; this repository does not independently establish grant status.
 
-✅ Atmospheric Pressure Monitoring
+## Reproducing the firmware
 
-✅ Wi-Fi Dashboard
+1. Open firmware/AgriMind_Source_Code.ino in Arduino IDE.
+2. Install the ESP32 Arduino core and TinyGPS++ library.
+3. Connect the pins and peripherals according to the schematic and constants in the sketch.
+4. Upload to an ESP32 DevKit V1 and connect to its local access point for a controlled demonstration.
+5. Validate sensor calibration with known reference conditions before relying on readings.
 
-✅ Real-Time Sensor Visualization
+## Scope and limitations
 
-✅ Field Health Classification
+The current sketch uses a timed movement/probe demo rather than autonomous navigation. Moisture thresholds and pH calibration constants are example values in the code and should not be treated as agronomic recommendations or laboratory calibration. This is an academic prototype, not a field-certified measurement device.
 
-✅ Recommendation Engine
+## Author
 
-✅ OLED Status Display
-
----
-
-# 🏗️ System Architecture
-
-```
-                Sensors
-        ┌──────────────────────┐
-        │ Soil Moisture Sensor │
-        │ Soil pH Sensor       │
-        │ BMP280               │
-        │ GPS Module           │
-        └──────────┬───────────┘
-                   │
-                   ▼
-              ESP32 Controller
-                   │
-      ┌────────────┼────────────┐
-      │            │            │
-      ▼            ▼            ▼
- Motor Driver  Linear Actuator OLED
-      │
-      ▼
- Autonomous Rover
-
-                   │
-                   ▼
-          Wi-Fi Dashboard
-```
-
----
-
-# 🛠 Hardware Components
-
-| Component | Description |
-|-----------|-------------|
-| ESP32 DevKit | Main Controller |
-| Capacitive Soil Moisture Sensor | Soil Moisture Measurement |
-| Analog pH Sensor | Soil pH Detection |
-| BMP280 | Temperature & Pressure Sensor |
-| NEO-6M GPS | Location Tracking |
-| L298N Motor Driver | Motor Control |
-| DC Geared Motors | Rover Movement |
-| Linear Actuator | Automatic Soil Probe |
-| OLED Display | Local Data Display |
-| Li-ion Battery Pack | Power Source |
-
----
-
-# 💻 Software Stack
-
-- Embedded C
-- Arduino IDE
-- ESP32 Framework
-- HTML
-- CSS
-- JavaScript
-- Wi-Fi Communication
-
----
-
-# 📊 Dashboard Features
-
-The web dashboard displays:
-
-- 🌡 Temperature
-- 💧 Soil Moisture
-- 🧪 Soil pH
-- 🌍 Atmospheric Pressure
-- 🌱 Root Health
-- 🤖 Robot Status
-- 💡 Intelligent Recommendation
-- 🚨 Overall Field Health
-
----
-
-# 🚦 Health Classification
-
-The system categorizes field conditions into three states.
-
-### 🟢 Healthy
-
-- Parameters within optimal range
-- Robot functioning normally
-- No corrective action required
-
----
-
-### 🟠 Moderate
-
-- Slight environmental deviation
-- Continuous monitoring recommended
-- Preventive action suggested
-
----
-
-### 🔴 Critical
-
-- Unsafe field condition detected
-- Immediate corrective action required
-- Critical warning generated
-
----
-
-# 📂 Repository Structure
-
-```
-AgriMind
-│
-├── docs/           → Documentation
-├── firmware/       → ESP32 Firmware
-├── hardware/       → Circuit Design
-├── images/         → Prototype & Dashboard Images
-├── resources/      → Reports, Papers & PPT
-├── software/       → Source Code
-├── videos/         → Demonstration Videos
-├── LICENSE
-└── README.md
-```
-
----
-
-# 📸 Project Gallery
-
-## Prototype
-
-- Front View
-- Rear View
-- Top View
-- Soil Probe Mechanism
-
----
-
-## Dashboard
-
-The repository includes dashboard screenshots demonstrating:
-
-- Healthy Condition
-- Moderate Condition
-- Critical Condition
-
----
-
-# 🔌 Hardware Design
-
-The repository includes
-
-- KiCad Schematic
-- Sensor Connections
-- Power Distribution
-- Motor Driver Layout
-
-Located in:
-
-```
-hardware/
-```
-
----
-
-# 📁 Documentation
-
-Project documentation includes
-
-- Technical Report
-- Research Paper
-- Presentation Slides
-- Circuit Schematic
-- Implementation Notes
-
-Located in:
-
-```
-docs/
-resources/
-```
-
----
-
-# 🧪 Firmware
-
-The embedded firmware performs
-
-- Sensor Data Acquisition
-- ADC Reading
-- Motor Control
-- OLED Updates
-- Wi-Fi Communication
-- Dashboard Data Transmission
-- Health Evaluation
-
-Source code is available inside
-
-```
-firmware/
-software/
-```
-
----
-
-# 🔬 Applications
-
-- Smart Agriculture
-- Precision Farming
-- Soil Monitoring
-- IoT Research
-- Embedded Systems Education
-- Autonomous Field Robotics
-
----
-
-# 🚀 Future Improvements
-
-- Autonomous Navigation
-- Obstacle Avoidance
-- AI-Based Crop Disease Detection
-- Cloud Database Integration
-- Mobile Application
-- Solar Charging System
-- LoRa Communication
-- Automatic Irrigation Control
-
----
-
-# 📄 Publications
-
-This project is supported by
-
-- Technical Project Report
-- Research Paper
-- Presentation Slides
-
-Available in the **resources/** directory.
-
----
-
-# 👨‍💻 Developer
-
-**NakshatraSree20**
-
-ECE Undergraduate | Embedded Systems | IoT | Robotics | Embedded Firmware Development
-
-This repository showcases an embedded systems project that integrates electronics, firmware development, sensor interfacing, robotics, and IoT technologies to build a functional precision agriculture prototype.
-
----
-
-# 🤝 Contributions
-
-Suggestions, improvements, and discussions are always welcome.
-
-Feel free to open an Issue or submit a Pull Request.
-
----
-
-# 📜 License
-
-This project is licensed under the MIT License.
-
-See the LICENSE file for more information.
+Nakshatra Sree S · Electronics and Communication Engineering undergraduate
