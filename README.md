@@ -63,6 +63,10 @@ The project presentation reports estimated outcomes of **up to 42% water savings
 
 The project materials also include a research paper, project report, and presentation. The patent document identifies published application **IN202641024913 A1**, dated **13 March 2026**, titled *“Root-zone bio-sensor and mobile field monitoring system for paddy cultivation.”*
 
+## Project link
+
+[AgriMind on LinkedIn](https://lnkd.in/p/dtM4-MNF)
+
 ## Project documents
 
 - [Project report](DOCUMENTS/AgriMind_Report.pdf)
