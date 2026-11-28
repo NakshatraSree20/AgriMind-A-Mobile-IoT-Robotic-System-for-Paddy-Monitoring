@@ -1,32 +1,32 @@
-# AgriMind — A Mobile IoT Robotic System for Paddy Monitoring
+# AgriMind: ESP32 Mobile IoT Robot for Paddy Monitoring
 
-AgriMind is an academic prototype project exploring a mobile field-monitoring platform for paddy cultivation. This repository has been rebuilt from the supplied AgriMind project archive. It retains the archive's firmware, dashboard files, schematics, bill of materials, reports, research paper, patent publication, prototype media, and result images.
+AgriMind is a team-built academic prototype exploring mobile field monitoring for paddy cultivation. The project brings together ESP32 embedded firmware, GPS, analog soil-sensor inputs, motor and actuator control, a browser dashboard mockup, and supporting hardware documentation.
 
-> **Evidence boundary:** The firmware currently included here is a timed ESP32 demonstration sketch. The HTML dashboard generates simulated values in the browser and is not connected to the ESP32. Project presentations and papers describe a broader intended system; those descriptions should not be read as proof that every described feature is implemented or that performance claims were independently reproduced.
+## Technologies used
 
-## Project at a glance
+### Embedded firmware
+- **ESP32** microcontroller
+- **Arduino IDE** and Arduino-style **C/C++**
+- **TinyGPS++** library for parsing GPS data
+- **UART2 serial communication** for the GPS module at 9600 baud
+- **GPIO** for motor-driver and actuator control
+- **PWM/LEDC setup** for motor-driver enable channels
+- **ADC** inputs for soil-moisture and pH sensor readings
+- **Wire/I²C initialization** on GPIO 21 (SDA) and GPIO 22 (SCL)
 
-- **Project area:** Embedded systems, IoT prototyping, mobile robotics, paddy field monitoring
-- **Firmware:** Arduino-style C++ for ESP32; GPIO motor/actuator control; ADC reads; UART2 GPS parsing with TinyGPS++
-- **Web artifact:** Standalone HTML, CSS, and JavaScript dashboard mockup with generated sample readings
-- **Evidence supplied:** Source sketch, wiring PDFs and schematic image, BOM spreadsheet, prototype images/videos, project report, research paper, presentation, and published patent application document
-- **Current validation status:** Source and documentation are archived here. This repository update did not compile or run the firmware or validate the prototype hardware.
+### Dashboard mockup
+- **HTML, CSS, and JavaScript**
+- Browser-side sample data and status presentation
 
-## What the included firmware does
+The dashboard is a frontend demonstration. Its temperature, moisture, pH, and pressure values are generated in the browser; the supplied dashboard files do not connect to the ESP32.
 
-The sketch at [CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino):
+## How the prototype firmware works
 
-1. Includes `Wire.h` and `TinyGPS++.h`, and defines an ESP32 UART2 GPS serial interface at 9600 baud.
-2. Defines GPIO assignments for motor-driver inputs, four enable/PWM channels, a linear actuator, soil-moisture and pH analog inputs, and GPS UART pins.
-3. Initializes I2C on GPIO 21/22, but the included sketch contains no I2C transactions or OLED/BMP280 driver calls.
-4. Runs a timed demonstration sequence: drive forward, stop, extend the actuator, stop, retract the actuator, then stop.
-5. Reads and prints raw ADC values from the soil-moisture and pH input pins. The sketch does not convert these raw readings into calibrated engineering units.
-6. Reads available GPS serial bytes through TinyGPS++ and prints latitude/longitude when a valid location is available.
-7. Repeats the sequence after a delay.
+The source sketch is [CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino). It configures motor-driver pins and GPS serial, runs a timed movement and linear-actuator sequence, reads raw analog values from the soil-moisture and pH inputs, and prints sensor and valid GPS location data to the serial monitor.
 
-The sketch uses fixed delays and commanded motor speed. It does not contain field navigation, obstacle avoidance, sensor-fusion logic, closed-loop irrigation, or autonomous decision-making.
+The cycle commands forward motion, stops the motors, extends and retracts the actuator, reports readings, then repeats after a delay. Sensor values are printed as raw ADC readings; the sketch contains no calibration conversion. GPS coordinates are parsed and displayed, while the motion routine itself uses timed commands.
 
-### Pin assignments declared in the sketch
+### Pin assignments in the sketch
 
 | Function | ESP32 GPIO |
 |---|---:|
@@ -38,126 +38,63 @@ The sketch uses fixed delays and commanded motor speed. It does not contain fiel
 | Soil-moisture analog input | 36 |
 | pH analog input | 39 |
 | GPS UART2 RX/TX | RX 2, TX 5 |
-| I2C initialization | SDA 21, SCL 22 |
+| I²C initialization | SDA 21, SCL 22 |
 
-Use the supplied connection documents to understand the intended wiring. Check the exact board, driver, motor, actuator, power, and sensor specifications before wiring or powering a physical build. GPIO assignments in source code are not a substitute for electrical ratings or a verified wiring review.
+The code initializes the I²C bus but contains no OLED or BMP280 read/display routine. It also does not include Wi-Fi, cloud messaging, live dashboard communication, autonomous navigation, sensor fusion, or closed-loop irrigation logic.
 
-## Dashboard status
+## Hardware listed in the supplied BOM
 
-Two dashboard source files are preserved:
+The project bill of materials lists an ESP32, GPS module, pH sensor, soil-moisture sensor, OLED display, BMP280, L298N motor drivers, BO motors, a linear actuator mechanism, chassis, batteries, buck converters, wheels, and supporting components.
 
-- [dashboard/dashboard.html](dashboard/dashboard.html) — standalone HTML dashboard mockup.
-- [CODE/index.html](CODE/index.html) — dashboard source as supplied in the archive; its first HTML declaration is malformed (it begins `!DOCTYPE` without the opening angle bracket).
+The sketch defines two motor-driver control groups and four motor channels. The BOM lists three L298N drivers and five BO motors; it also lists an OLED and BMP280 that are not accessed by this firmware. The supplied connection documents and BOM are included below for reference to the documented build.
 
-The standalone dashboard uses browser-side JavaScript to generate changing example values for temperature, soil moisture, pH, and pressure. Its values are random demo data; the displayed status and recommendation are presentation logic. There is no ESP32 network client, backend, database, or live sensor link in these files. Do not cite dashboard readings as field measurements.
+The BOM spreadsheet totals are **₹8,000 used**, **₹3,321 unused**, and **₹11,321 overall**.
 
-## What is documented versus implemented
+## Dashboard
 
-The supplied presentation, report, paper, patent document, and BOM describe components and broader concepts such as field sensing, cloud/IoT monitoring, root-zone or bio-impedance sensing, sensor fusion, and irrigation/drainage support. These are documented project concepts and should be treated as implemented only where verifiable code or hardware evidence is available.
+The standalone page is [dashboard/dashboard.html](dashboard/dashboard.html). It uses JavaScript to generate changing example readings for temperature, soil moisture, pH, and pressure, then displays a status and recommendation. These are simulated browser values.
 
-The supplied firmware does **not** currently show:
+The archive also includes [CODE/index.html](CODE/index.html). The standalone page is the cleaner dashboard copy; the CODE copy retains the opening declaration as it appeared in the supplied project archive.
 
-- Wi-Fi, cloud, MQTT, HTTP, or dashboard data transfer
-- BMP280 or OLED sensor/display access
-- Bio-impedance measurement or root-health classification
-- GPS mapping, autonomous navigation, or obstacle avoidance
-- Calibrated pH/moisture conversion or validated threshold logic
-- Closed-loop irrigation or drainage actuation
+## Project documents and recognition
 
-### Hardware/document consistency notes
+The archive includes the project report, presentation, research paper, connection guide, schematic, prototype media, and patent publication document. The patent PDF identifies **IN202641024913 A1**, published **13 March 2026**, titled **“Root-zone bio-sensor and mobile field monitoring system for paddy cultivation.”** It is a published patent application.
 
-The supplied BOM marks an ESP32, GPS module, pH sensor, soil-moisture sensor, OLED display, BMP280, three L298N motor drivers, five BO motors, linear-actuator parts, batteries, and supporting components. The sketch declares control for two driver groups, four motor channels, and the actuator; it does not access the BMP280 or OLED. The BOM, source sketch, and broader descriptions therefore do not fully align. Confirm the as-built hardware and update the evidence before making stronger implementation claims.
-
-The BOM spreadsheet reports **₹8,000 used**, **₹3,321 unused**, and **₹11,321 total**. These are values transcribed from the supplied BOM sheet, not independently verified expenses.
-
-The supplied patent PDF identifies publication/application number **IN202641024913 A1**, publication date **13 March 2026**, and the title **“Root-zone bio-sensor and mobile field monitoring system for paddy cultivation.”** It is a published patent application document; this README does not describe it as a granted patent. Refer to the [published patent document](DOCUMENTS/Agrimind%20patent%20Published.pdf) for the source record and listed contributors/applicants.
-
-## Repository contents
-
-All files from the supplied archive are retained under their original relative paths, including repeated copies in the archive’s `CODE`, `PROTOTYPE`, and `RESULTS` folders.
-
-### Source and dashboard
-
-- [ESP32 source sketch](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino)
-- [Arduino serial-output image](CODE/AgriMind_Source_Code/ARDUNIO%20OUTPUT.jpeg)
-- [Dashboard source from CODE](CODE/index.html)
-- [Standalone dashboard](dashboard/dashboard.html)
-
-### Connections and hardware
-
-- [Connection PDF](CONNECTIONS/AGRIMIND%20CONNECTIONS.pdf)
-- [System schematic image](CONNECTIONS/AgriMind_System_Schematics.png)
-- [Prototype-folder schematic copy](PROTOTYPE/AgriMind_System_Schematics.png)
-- [Bill of materials spreadsheet](DOCUMENTS/AgriMind_BOM.xlsx)
-
-### Project documents
-
-- [Project title/summary PDF](DOCUMENTS/AgriMind%20A%20Mobile%20IoT-Robotic%20System%20for%20Paddy%20Monitoring.pdf)
 - [Project report](DOCUMENTS/AgriMind_Report.pdf)
 - [Research paper](DOCUMENTS/AgriMind_Research_Paper.pdf)
-- [Presentation](DOCUMENTS/AgriMind_PPT.pptx)
-- [Published patent application PDF](DOCUMENTS/Agrimind%20patent%20Published.pdf)
-- [Research paper page image](DOCUMENTS/paper-page-01.png)
-- [Patent page images](DOCUMENTS/patent-page-1.png), [page 2](DOCUMENTS/patent-page-2.png)
-- [Report page image](DOCUMENTS/report-page-01.png)
+- [Project presentation](DOCUMENTS/AgriMind_PPT.pptx)
+- [Published patent application](DOCUMENTS/Agrimind%20patent%20Published.pdf)
+- [Project overview PDF](DOCUMENTS/AgriMind%20A%20Mobile%20IoT-Robotic%20System%20for%20Paddy%20Monitoring.pdf)
+- [Connection guide](CONNECTIONS/AGRIMIND%20CONNECTIONS.pdf)
+- [System schematic](CONNECTIONS/AgriMind_System_Schematics.png)
+- [Bill of materials](DOCUMENTS/AgriMind_BOM.xlsx)
 
-### Prototype and result evidence
+## Prototype media
 
 - [Front view](PROTOTYPE/AgriMind_Front_View_Image.jpeg)
 - [Top view](PROTOTYPE/AgriMind_Prototype_Top_View.jpeg)
-- [Prototype image](PROTOTYPE/AgriMind_Protype.jpeg)
+- [Prototype photo](PROTOTYPE/AgriMind_Protype.jpeg)
 - [Rear view](PROTOTYPE/AgriMind_Rear_View%20Image.jpeg)
 - [Prototype video](PROTOTYPE/AgriMind_Prototype.mp4)
 - [Working video](PROTOTYPE/AgrMind_Prototype_Working.mp4)
 - [Linear actuator video](RESULTS/Agrimind_Linear_Actuator_Working.mp4)
-- [Dashboard screenshots: critical](RESULTS/AgriMind_Dashboard_Critical%20Condition.jpeg), [healthy](RESULTS/AgriMind_Dashboard_Healthy%20Condition.jpeg), [moderate](RESULTS/AgriMind_Dashboard_Moderate_Condition.jpeg)
+- [Dashboard screenshots: critical](RESULTS/AgriMind_Dashboard_Critical%20Condition.jpeg), [healthy](RESULTS/AgriMind_Dashboard_Healthy%20Condition.jpeg), [moderate](RESULTS/AgriMind_Dashboard_Moderate%20Condition.jpeg)
 - [Serial output image](RESULTS/ARDUNIO%20OUTPUT.jpeg)
-- Additional copies of prototype photos/videos and dashboard screenshots are preserved in `RESULTS/` and `PROTOTYPE/` exactly as supplied.
 
-## Reproducing the firmware setup
+## Set up the firmware
 
-The archive identifies Arduino IDE and Embedded C/C++ in its project materials. The sketch includes the TinyGPS++ library.
-
-1. Install Arduino IDE and configure the ESP32 board support package appropriate to the actual board used. The archive does not identify a board-core version.
-2. Install the TinyGPS++ library in the Arduino IDE library manager.
+1. Install Arduino IDE and ESP32 board support for the board used in the prototype.
+2. Install the TinyGPS++ library.
 3. Open [AgriMind_Source_Code.ino](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino).
 4. Select the matching ESP32 board and serial port.
-5. Wire the system using the supplied schematic and connection PDF, after checking component voltage/current limits and the actual hardware revision.
-6. Review the pin map above against the physical assembly before uploading.
-7. Build/upload and inspect the serial output only after checking the power and wiring safely.
+5. Refer to the supplied connection guide and schematic when assembling the hardware.
+6. Upload the sketch and open the serial monitor to view the printed readings and GPS coordinates.
 
-No compilation result, calibration procedure, sensor validation dataset, or reproducible test log is included in this repository snapshot. Add those records when they are available; do not label a build, reading, or result as verified until it has been reproduced and documented.
+The archive does not specify the ESP32 board-core or TinyGPS++ library versions.
 
-## Skills evidenced by the supplied artifacts
+## Archive file index
 
-The repository supports a reviewer checking the following artifact-backed areas:
-
-- Arduino-style C++ firmware structure for ESP32
-- GPIO assignment and timed motor/actuator control
-- Analog input acquisition for soil-moisture and pH sensor inputs
-- UART serial setup and GPS parsing with TinyGPS++
-- Embedded prototyping and hardware documentation through schematics, connection material, BOM, and prototype media
-- HTML/CSS/JavaScript browser dashboard mockup and presentation of simulated data
-
-These are descriptions of visible artifacts, not a claim of professional proficiency or end-to-end validation. Additional technologies should be added only when source files, wiring, test records, or other primary evidence support them.
-
-## Suggested next evidence to add
-
-To make this project easier to evaluate, add dated, reproducible evidence as it is produced:
-
-1. Confirmed board and component part numbers, wiring table, and power design.
-2. A tested firmware build record including board-core and library versions.
-3. Sensor calibration steps and raw-versus-calibrated sample data with units.
-4. A clearly labeled live-data architecture and implementation, if developed.
-5. A test log for motor, actuator, GPS, sensor, and dashboard behavior.
-6. Original prototype photos with captions identifying what each photo demonstrates.
-
-Do not replace simulated dashboard values with implied field results. Keep any future measured data accompanied by its method and conditions.
-
-
-## Complete archive file index
-
-Every file in the supplied archive is retained at its original relative path:
+All 36 files from the supplied archive are retained at their original relative paths:
 
 - [`CODE/AgriMind_Dashboard_Critical Condition.jpeg`](CODE/AgriMind_Dashboard_Critical%20Condition.jpeg)
 - [`CODE/AgriMind_Dashboard_Healthy Condition.jpeg`](CODE/AgriMind_Dashboard_Healthy%20Condition.jpeg)
