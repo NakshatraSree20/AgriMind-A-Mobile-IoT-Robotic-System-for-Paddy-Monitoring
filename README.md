@@ -2,7 +2,6 @@
 
 AgriMind is a mobile field-monitoring prototype developed for paddy cultivation. It brings together an ESP32-controlled rover, GPS location parsing, analog soil-sensor inputs, motor and actuator control, a browser dashboard, and supporting hardware documentation.
 
-![AgriMind prototype with its dashboard](PROTOTYPE/AgriMind_Prototype_Top_View.jpeg)
 
 ## Project overview
 
@@ -10,26 +9,11 @@ The AgriMind concept uses a mobile platform to collect field information from mu
 
 The prototype firmware in this repository demonstrates the rover’s timed movement and actuator sequence, soil-moisture and pH input acquisition, GPS parsing, and serial reporting. The project presentation and report describe the wider system design, including sensor fusion, root-zone bio-impedance sensing, cloud monitoring, and stage-based irrigation and drainage support.
 
-## Technologies used
+## Technical highlights
 
-### Embedded system
-- **ESP32** microcontroller
-- **Arduino IDE**; Arduino-style **C/C++**
-- **TinyGPS++** for GPS sentence parsing
-- **UART2** GPS serial communication at 9600 baud
-- **GPIO** motor-driver and actuator control
-- **LEDC/PWM** motor-driver enable outputs, configured at 5 kHz and 8-bit resolution
-- **ADC** acquisition from soil-moisture and pH sensor inputs
-- **Wire/I²C** bus initialization on SDA 21 and SCL 22
+**ESP32 · Arduino C++ · TinyGPS++ · UART2 · GPIO · LEDC/PWM · ADC · Wire/I²C · HTML · CSS · JavaScript**
 
-The serial-output image shows Arduino IDE 2.3.8 with the ESP32 Dev Module selected. The firmware initializes I²C, but the included sketch does not read from an I²C sensor or update an OLED.
-
-### Dashboard
-- **HTML**
-- **CSS**
-- **JavaScript**
-
-The dashboard presents temperature, soil moisture, pH, and pressure indicators with overall status and recommendations. The browser page updates its displayed values and status in JavaScript. The dashboard and ESP32 firmware are included as separate components in this repository.
+The firmware uses TinyGPS++ to parse GPS serial data, GPIO and PWM outputs for rover and actuator control, and ADC inputs for soil-moisture and pH sensors. The dashboard is built with HTML, CSS, and JavaScript. The serial-output image shows Arduino IDE 2.3.8 with the ESP32 Dev Module selected. The sketch initializes I²C on SDA 21 and SCL 22.
 
 ## Prototype operation
 
