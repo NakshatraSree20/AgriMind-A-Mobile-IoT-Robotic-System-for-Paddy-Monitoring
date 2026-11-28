@@ -1,32 +1,48 @@
-# AgriMind: ESP32 Mobile IoT Robot for Paddy Monitoring
+# AgriMind: Mobile IoT Robotic System for Paddy Monitoring
 
-AgriMind is a team-built academic prototype exploring mobile field monitoring for paddy cultivation. The project brings together ESP32 embedded firmware, GPS, analog soil-sensor inputs, motor and actuator control, a browser dashboard, and supporting hardware documentation.
+AgriMind is a mobile field-monitoring prototype developed for paddy cultivation. It brings together an ESP32-controlled rover, GPS location parsing, analog soil-sensor inputs, motor and actuator control, a browser dashboard, and supporting hardware documentation.
+
+![AgriMind prototype with its dashboard](PROTOTYPE/AgriMind_Prototype_Top_View.jpeg)
+
+## Project overview
+
+The AgriMind concept uses a mobile platform to collect field information from multiple points rather than relying only on fixed-position inspection. The project documents describe a broader precision-agriculture system for monitoring soil and environmental conditions, locating readings with GPS, and supporting data-informed field management.
+
+The prototype firmware in this repository demonstrates the rover’s timed movement and actuator sequence, soil-moisture and pH input acquisition, GPS parsing, and serial reporting. The project presentation and report describe the wider system design, including sensor fusion, root-zone bio-impedance sensing, cloud monitoring, and stage-based irrigation and drainage support.
 
 ## Technologies used
 
-### Embedded firmware
+### Embedded system
 - **ESP32** microcontroller
-- **Arduino IDE** and Arduino-style **C/C++**
-- **TinyGPS++** library for parsing GPS data
-- **UART2 serial communication** for the GPS module at 9600 baud
-- **GPIO** for motor-driver and actuator control
-- **PWM/LEDC setup** for motor-driver enable channels
-- **ADC** inputs for soil-moisture and pH sensor readings
-- **Wire/I²C initialization** on GPIO 21 (SDA) and GPIO 22 (SCL)
+- **Arduino IDE**; Arduino-style **C/C++**
+- **TinyGPS++** for GPS sentence parsing
+- **UART2** GPS serial communication at 9600 baud
+- **GPIO** motor-driver and actuator control
+- **LEDC/PWM** motor-driver enable outputs, configured at 5 kHz and 8-bit resolution
+- **ADC** acquisition from soil-moisture and pH sensor inputs
+- **Wire/I²C** bus initialization on SDA 21 and SCL 22
+
+The serial-output image shows Arduino IDE 2.3.8 with the ESP32 Dev Module selected. The firmware initializes I²C, but the included sketch does not read from an I²C sensor or update an OLED.
 
 ### Dashboard
-- **HTML, CSS, and JavaScript**
-- Dashboard interface for displaying monitoring parameters and system status
+- **HTML**
+- **CSS**
+- **JavaScript**
 
-The dashboard presents temperature, moisture, pH, and pressure indicators through a browser interface.
+The dashboard presents temperature, soil moisture, pH, and pressure indicators with overall status and recommendations. The browser page updates its displayed values and status in JavaScript. The dashboard and ESP32 firmware are included as separate components in this repository.
 
-## How the prototype firmware works
+## Prototype operation
 
-The source sketch is [CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino). It configures motor-driver pins and GPS serial, runs a timed movement and linear-actuator sequence, reads raw analog values from the soil-moisture and pH inputs, and prints sensor and valid GPS location data to the serial monitor.
+The firmware source is [AgriMind_Source_Code.ino](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino). Its loop runs a timed demonstration cycle:
 
-The cycle commands forward motion, stops the motors, extends and retracts the actuator, reports readings, then repeats after a delay. Sensor values are printed as raw ADC readings; the sketch contains no calibration conversion. GPS coordinates are parsed and displayed, while the motion routine itself uses timed commands.
+1. Drives the rover forward using the motor-driver control pins.
+2. Stops the motors, then extends the linear actuator.
+3. Pauses, retracts the actuator, and stops it.
+4. Reads the soil-moisture and pH inputs as raw ADC values and prints them to the serial monitor.
+5. Reads GPS data from UART2 through TinyGPS++ and prints latitude and longitude when a valid location is available.
+6. Waits, then repeats the cycle.
 
-### Pin assignments in the sketch
+The pin assignments below are those declared in the sketch.
 
 | Function | ESP32 GPIO |
 |---|---:|
@@ -40,32 +56,46 @@ The cycle commands forward motion, stops the motors, extends and retracts the ac
 | GPS UART2 RX/TX | RX 2, TX 5 |
 | I²C initialization | SDA 21, SCL 22 |
 
-The code initializes the I²C bus but contains no OLED or BMP280 read/display routine. It also does not include Wi-Fi, cloud messaging, live dashboard communication, autonomous navigation, sensor fusion, or closed-loop irrigation logic.
+The sketch prints raw sensor counts; calibrated moisture or pH units are not calculated in this source. Motor and actuator timing is controlled by fixed delays.
 
-## Hardware listed in the supplied BOM
+## Hardware
 
-The project bill of materials lists an ESP32, GPS module, pH sensor, soil-moisture sensor, OLED display, BMP280, L298N motor drivers, BO motors, a linear actuator mechanism, chassis, batteries, buck converters, wheels, and supporting components.
+The supplied BOM lists an ESP32, GPS module, pH sensor, soil-moisture sensor, OLED display, BMP280, L298N motor drivers, BO motors, linear-actuator parts, chassis, batteries, buck converters, wheels, and supporting materials.
 
-The sketch defines two motor-driver control groups and four motor channels. The BOM lists three L298N drivers and five BO motors; it also lists an OLED and BMP280 that are not accessed by this firmware. The supplied connection documents and BOM are included below for reference to the documented build.
+The firmware declares two motor-driver control groups and four motor channels. The BOM lists three L298N drivers and five BO motors. The firmware does not access the listed OLED or BMP280. The BOM spreadsheet totals are **₹8,000 used**, **₹3,321 unused**, and **₹11,321 overall**.
 
-The BOM spreadsheet totals are **₹8,000 used**, **₹3,321 unused**, and **₹11,321 overall**.
+- [Connection guide](CONNECTIONS/AGRIMIND%20CONNECTIONS.pdf)
+- [System schematic](CONNECTIONS/AgriMind_System_Schematics.png)
+- [Bill of materials](DOCUMENTS/AgriMind_BOM.xlsx)
 
-## Dashboard
+## Results and project outputs
 
-The AgriMind dashboard presents temperature, soil-moisture, pH, and pressure information alongside system status and recommendations. It is built with HTML, CSS, and JavaScript. The dashboard files are [dashboard/dashboard.html](dashboard/dashboard.html) and [CODE/index.html](CODE/index.html).
+The project produced a mobile robotic prototype with motor control, a linear-actuator mechanism, GPS integration, and soil-moisture and pH inputs. The repository includes prototype photos and videos, an actuator demonstration video, serial-monitor output showing soil and pH readings, and dashboard views displaying healthy, moderate, and critical status states.
 
-## Project documents and recognition
+The project presentation reports estimated outcomes of **up to 42% water savings**, **about 28% yield improvement**, and **32 hours per month of labor reduction**. The supplied project files do not include the trial dataset or calculation method behind these estimates, so they are presented here as figures reported in the project presentation.
 
-The archive includes the project report, presentation, research paper, connection guide, schematic, prototype media, and patent publication document. The patent PDF identifies **IN202641024913 A1**, published **13 March 2026**, titled **“Root-zone bio-sensor and mobile field monitoring system for paddy cultivation.”** It is a published patent application.
+The project materials also include a research paper, project report, and presentation. The patent document identifies published application **IN202641024913 A1**, dated **13 March 2026**, titled *“Root-zone bio-sensor and mobile field monitoring system for paddy cultivation.”*
+
+## Project documents
 
 - [Project report](DOCUMENTS/AgriMind_Report.pdf)
 - [Research paper](DOCUMENTS/AgriMind_Research_Paper.pdf)
 - [Project presentation](DOCUMENTS/AgriMind_PPT.pptx)
 - [Published patent application](DOCUMENTS/Agrimind%20patent%20Published.pdf)
 - [Project overview PDF](DOCUMENTS/AgriMind%20A%20Mobile%20IoT-Robotic%20System%20for%20Paddy%20Monitoring.pdf)
-- [Connection guide](CONNECTIONS/AGRIMIND%20CONNECTIONS.pdf)
-- [System schematic](CONNECTIONS/AgriMind_System_Schematics.png)
-- [Bill of materials](DOCUMENTS/AgriMind_BOM.xlsx)
+- [Research paper page image](DOCUMENTS/paper-page-01.png)
+- [Patent page images](DOCUMENTS/patent-page-1.png), [page 2](DOCUMENTS/patent-page-2.png)
+- [Report page image](DOCUMENTS/report-page-01.png)
+
+## Dashboard
+
+The dashboard is implemented as a browser interface using HTML, CSS, and JavaScript. It displays temperature, soil-moisture, pH, and pressure indicators together with status and recommendation panels.
+
+- [Dashboard page](dashboard/dashboard.html)
+- [Dashboard source in CODE](CODE/index.html)
+- [Healthy condition view](RESULTS/AgriMind_Dashboard_Healthy%20Condition.jpeg)
+- [Moderate condition view](RESULTS/AgriMind_Dashboard_Moderate_Condition.jpeg)
+- [Critical condition view](RESULTS/AgriMind_Dashboard_Critical%20Condition.jpeg)
 
 ## Prototype media
 
@@ -76,57 +106,15 @@ The archive includes the project report, presentation, research paper, connectio
 - [Prototype video](PROTOTYPE/AgriMind_Prototype.mp4)
 - [Working video](PROTOTYPE/AgrMind_Prototype_Working.mp4)
 - [Linear actuator video](RESULTS/Agrimind_Linear_Actuator_Working.mp4)
-- [Dashboard screenshots: critical](RESULTS/AgriMind_Dashboard_Critical%20Condition.jpeg), [healthy](RESULTS/AgriMind_Dashboard_Healthy%20Condition.jpeg), [moderate](RESULTS/AgriMind_Dashboard_Moderate%20Condition.jpeg)
-- [Serial output image](RESULTS/ARDUNIO%20OUTPUT.jpeg)
+- [Arduino serial output image](RESULTS/ARDUNIO%20OUTPUT.jpeg)
 
 ## Set up the firmware
 
-1. Install Arduino IDE and ESP32 board support for the board used in the prototype.
+1. Install Arduino IDE and ESP32 board support.
 2. Install the TinyGPS++ library.
 3. Open [AgriMind_Source_Code.ino](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino).
-4. Select the matching ESP32 board and serial port.
+4. Select the ESP32 board and serial port used for the prototype.
 5. Refer to the supplied connection guide and schematic when assembling the hardware.
-6. Upload the sketch and open the serial monitor to view the printed readings and GPS coordinates.
+6. Upload the sketch and open the serial monitor to view sensor readings and GPS output.
 
-The archive does not specify the ESP32 board-core or TinyGPS++ library versions.
-
-## Archive file index
-
-All 36 files from the supplied archive are retained at their original relative paths:
-
-- [`CODE/AgriMind_Dashboard_Critical Condition.jpeg`](CODE/AgriMind_Dashboard_Critical%20Condition.jpeg)
-- [`CODE/AgriMind_Dashboard_Healthy Condition.jpeg`](CODE/AgriMind_Dashboard_Healthy%20Condition.jpeg)
-- [`CODE/AgriMind_Dashboard_Moderate_Condition.jpeg`](CODE/AgriMind_Dashboard_Moderate_Condition.jpeg)
-- [`CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino`](CODE/AgriMind_Source_Code/AgriMind_Source_Code.ino)
-- [`CODE/AgriMind_Source_Code/ARDUNIO OUTPUT.jpeg`](CODE/AgriMind_Source_Code/ARDUNIO%20OUTPUT.jpeg)
-- [`CODE/index.html`](CODE/index.html)
-- [`CONNECTIONS/AGRIMIND CONNECTIONS.pdf`](CONNECTIONS/AGRIMIND%20CONNECTIONS.pdf)
-- [`CONNECTIONS/AgriMind_System_Schematics.png`](CONNECTIONS/AgriMind_System_Schematics.png)
-- [`dashboard/dashboard.html`](dashboard/dashboard.html)
-- [`DOCUMENTS/AgriMind A Mobile IoT-Robotic System for Paddy Monitoring.pdf`](DOCUMENTS/AgriMind%20A%20Mobile%20IoT-Robotic%20System%20for%20Paddy%20Monitoring.pdf)
-- [`DOCUMENTS/Agrimind patent Published.pdf`](DOCUMENTS/Agrimind%20patent%20Published.pdf)
-- [`DOCUMENTS/AgriMind_BOM.xlsx`](DOCUMENTS/AgriMind_BOM.xlsx)
-- [`DOCUMENTS/AgriMind_PPT.pptx`](DOCUMENTS/AgriMind_PPT.pptx)
-- [`DOCUMENTS/AgriMind_Report.pdf`](DOCUMENTS/AgriMind_Report.pdf)
-- [`DOCUMENTS/AgriMind_Research_Paper.pdf`](DOCUMENTS/AgriMind_Research_Paper.pdf)
-- [`DOCUMENTS/paper-page-01.png`](DOCUMENTS/paper-page-01.png)
-- [`DOCUMENTS/patent-page-1.png`](DOCUMENTS/patent-page-1.png)
-- [`DOCUMENTS/patent-page-2.png`](DOCUMENTS/patent-page-2.png)
-- [`DOCUMENTS/report-page-01.png`](DOCUMENTS/report-page-01.png)
-- [`PROTOTYPE/AgriMind_Front_View_Image.jpeg`](PROTOTYPE/AgriMind_Front_View_Image.jpeg)
-- [`PROTOTYPE/AgriMind_Prototype.mp4`](PROTOTYPE/AgriMind_Prototype.mp4)
-- [`PROTOTYPE/AgriMind_Prototype_Top_View.jpeg`](PROTOTYPE/AgriMind_Prototype_Top_View.jpeg)
-- [`PROTOTYPE/AgriMind_Protype.jpeg`](PROTOTYPE/AgriMind_Protype.jpeg)
-- [`PROTOTYPE/AgriMind_Rear_View Image.jpeg`](PROTOTYPE/AgriMind_Rear_View%20Image.jpeg)
-- [`PROTOTYPE/AgriMind_System_Schematics.png`](PROTOTYPE/AgriMind_System_Schematics.png)
-- [`PROTOTYPE/AgrMind_Prototype_Working.mp4`](PROTOTYPE/AgrMind_Prototype_Working.mp4)
-- [`RESULTS/AgriMind_Dashboard_Critical Condition.jpeg`](RESULTS/AgriMind_Dashboard_Critical%20Condition.jpeg)
-- [`RESULTS/AgriMind_Dashboard_Healthy Condition.jpeg`](RESULTS/AgriMind_Dashboard_Healthy%20Condition.jpeg)
-- [`RESULTS/AgriMind_Dashboard_Moderate_Condition.jpeg`](RESULTS/AgriMind_Dashboard_Moderate_Condition.jpeg)
-- [`RESULTS/Agrimind_Linear_Actuator_Working.mp4`](RESULTS/Agrimind_Linear_Actuator_Working.mp4)
-- [`RESULTS/AgriMind_Prototype.mp4`](RESULTS/AgriMind_Prototype.mp4)
-- [`RESULTS/AgriMind_Prototype_Top_View.jpeg`](RESULTS/AgriMind_Prototype_Top_View.jpeg)
-- [`RESULTS/AgriMind_Protype.jpeg`](RESULTS/AgriMind_Protype.jpeg)
-- [`RESULTS/AgriMind_Rear_View Image.jpeg`](RESULTS/AgriMind_Rear_View%20Image.jpeg)
-- [`RESULTS/AgrMind_Prototype_Working.mp4`](RESULTS/AgrMind_Prototype_Working.mp4)
-- [`RESULTS/ARDUNIO OUTPUT.jpeg`](RESULTS/ARDUNIO%20OUTPUT.jpeg)
+The project materials identify Arduino IDE 2.3.8; they do not specify the ESP32 board-core or TinyGPS++ library versions.
