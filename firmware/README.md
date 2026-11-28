@@ -1,48 +1,25 @@
-# Firmware
+# AgriMind ESP32 firmware
 
-This directory contains the embedded firmware developed for the **AgriMind** project.
+This folder contains the Arduino sketch used for the AgriMind prototype.
 
-The firmware is responsible for interfacing with the hardware components, acquiring sensor data, controlling system peripherals, and enabling communication between the embedded device and the monitoring platform.
+## Sketch
 
-## Overview
+- AgriMind_Source_Code.ino — ESP32 DevKit V1 sketch.
 
-The firmware is developed for the **ESP32** microcontroller and serves as the core software layer of the AgriMind system. It manages sensor integration, data acquisition, motor control, GPS communication, and system-level operations required for real-time field monitoring.
+## Implemented in this sketch
 
-## Features
+- Reads analog pH and soil-moisture inputs.
+- Parses GPS data from UART1 with TinyGPS++.
+- Drives motor and soil-probe output pins through a timed demonstration sequence.
+- Hosts a local dashboard using ESP32 WiFi and WebServer.
+- Classifies soil moisture into three display states and shows a text recommendation.
 
-- Sensor interfacing and data acquisition
-- Embedded firmware for ESP32
-- UART/Serial communication
-- GPS integration
-- Motor control
-- Real-time sensor monitoring
-- System initialization and peripheral management
+Temperature, humidity, and pressure are mentioned in broader project materials but are not acquired by this sketch. An OLED is listed in the project hardware materials but is not controlled by this source file.
 
-## Directory Structure
+## Build notes
 
-```text
-firmware/
-│
-├── src/                # Source code
-├── include/            # Header files
-├── libraries/          # External libraries
-├── config/             # Configuration files
-├── examples/           # Example sketches (if applicable)
-└── README.md
-```
+Use Arduino IDE with an ESP32 Arduino core and the TinyGPS++ library. Check the GPIO mapping, sensor wiring, pH calibration constants, and moisture scaling for the actual hardware before use.
 
-> The directory structure may be updated as the firmware evolves.
+The sketch currently opens an unsecured local access point for controlled demonstration. Do not use it on a shared or production network, and do not commit real credentials or private keys.
 
-## Development Environment
-
-- ESP32
-- Arduino IDE
-- Embedded C
-
-## Notes
-
-- The firmware is intended for the AgriMind embedded platform.
-- Source code is organized to improve readability and maintainability.
-- Future updates may include performance improvements, additional hardware support, and feature enhancements.
-
-For complete project information, refer to the main **README.md** in the repository.
+See the [main project README](../README.md) and [hardware schematic](../hardware/AgriMind_System_Schematics.png).
